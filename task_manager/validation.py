@@ -1,17 +1,26 @@
 from datetime import datetime
 
+
 def validate_task_title(title):
-    # return true if title is not empty
-    return bool(title.strip())
-    
+    print(f"Validating title: '{title}'")  # Debug
+    result = bool(title and title.strip())
+    print(f"Title valid: {result}")  # Debug
+    return result
+
+
 def validate_task_description(description):
-    # return true if description is not empty
-    return bool(description.strip())
+    print(f"Validating description: '{description}'")  # Debug
+    result = bool(description and description.strip())
+    print(f"Description valid: {result}")  # Debug
+    return result
+
 
 def validate_due_date(due_date):
-    # checks if string matches yyy-mm-dd format
+    print(f"Validating date: '{due_date}'")  # Debug
     try:
-        datetime.strptime(due_date, "%y-%m-%d")
+        datetime.strptime(due_date, "%Y-%m-%d")
+        print(f"Date valid: True")  # Debug
         return True
-    except ValueError:
+    except ValueError as e:
+        print(f"Date validation error: {e}")  # Debug
         return False

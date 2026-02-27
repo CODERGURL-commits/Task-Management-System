@@ -10,7 +10,19 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if validate_task_title(title) and validate_task_description(description) and validate_due_date(due_date):
+    print(f"\n--- Adding task ---")
+    print(f"Title: '{title}'")
+    print(f"Description: '{description}'")
+    print(f"Due date: '{due_date}'")
+
+    title_valid = validate_task_title(title)
+    desc_valid = validate_task_description(description)
+    date_valid = validate_due_date(due_date)
+
+    print(
+        f"Validation results - Title: {title_valid}, Desc: {desc_valid}, Date: {date_valid}")
+
+    if title_valid and desc_valid and date_valid:
         task = {
             "title": title,
             "description": description,
